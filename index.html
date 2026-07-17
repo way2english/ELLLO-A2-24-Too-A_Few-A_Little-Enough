@@ -719,8 +719,9 @@ function answerQuiz(qKey,qi,oi,ans,ci,btn){
 // ============================================================
 // PUZZLE
 // ============================================================
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeSel(ans,pi,bank){
-  const sh=[...bank].sort(()=>Math.random()-.5);
+  const sh=shuffle(bank);
   let o='<option value="">—</option>';
   sh.forEach(w=>{o+='<option value="'+w+'">'+w+'</option>';});
   return '<select class="pzl-sel" data-ans="'+ans+'" data-pi="'+pi+'">'+o+'</select>';
